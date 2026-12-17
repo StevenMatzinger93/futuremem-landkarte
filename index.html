@@ -461,6 +461,26 @@ table.po-t{width:100%;border-collapse:collapse;font-size:8.5pt;line-height:1.15}
 .rf-card small{color:var(--muted);font-size:12.5px}
 .rf-sep{grid-column:1/-1;padding:16px 16px 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--bu-teal);border-top:1px solid var(--line);background:var(--soft)}
 @media print{.rf{max-width:none}.rf-card:hover{outline:none}}
+
+/* ===== Globale Suche mit Treffervorschau ===== */
+.gs{position:relative;flex:1 1 260px;max-width:420px;min-width:200px}
+.gs input{width:100%;padding:9px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;border-radius:0}
+.gs input:focus{outline:2px solid var(--bu-teal);outline-offset:-1px}
+.gs-pop{display:none;position:absolute;z-index:30;top:calc(100% + 4px);left:0;width:min(760px,92vw);max-height:min(72vh,640px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--bu-teal);box-shadow:0 10px 30px rgba(0,30,50,.22)}
+.gs-pop.on{display:block}
+.gs-sum{padding:10px 14px;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.gs-sum b{color:var(--ink)}
+.gs-grp{padding:8px 14px 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bu-teal);background:var(--soft)}
+.gs-it{display:block;padding:8px 14px 9px;border-left:4px solid var(--c,var(--line));border-bottom:1px solid var(--line);cursor:pointer}
+.gs-it:hover,.gs-it.act{background:var(--soft)}
+.gs-it .w{font-size:12.5px;color:var(--muted)}
+.gs-it .w code{font:600 12.5px ui-monospace,Consolas,monospace;color:var(--ink)}
+.gs-it .x{font-size:14.5px;line-height:1.35;margin-top:2px}
+.gs-pop mark,.gs-flash mark{background:var(--hl);color:inherit}
+.gs-more,.gs-none{padding:12px 14px;font-size:14px;color:var(--muted)}
+.gs-flash{animation:gsflash 2.4s ease-out}
+@keyframes gsflash{0%,35%{background:var(--hl)}100%{background:transparent}}
+@media print{.gs{display:none}}
 </style>
 </head>
 <body>
@@ -468,6 +488,7 @@ table.po-t{width:100%;border-collapse:collapse;font-size:8.5pt;line-height:1.15}
   <img class="bu-logo t" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjgwIDgwIDQ2OCA5NiI+PGc+PHBhdGggZD0iTTI4My4xIDEyOS41IDI4NS45IDEwOS4yIDI3Ni40IDEwOS4yIDI3My42IDEyOS41WiIgZmlsbD0iIzAwOUI5MSI+PC9wYXRoPjxwYXRoIGQ9Ik0xNzIuNCA5OS4xIDUzOS44IDk5IDU0MS42IDg1LjggMTMzLjkgODUuOEMxMDYuNSA4NS44IDg1LjggMTA0LjggODUuOCAxMjguMiA4NS44IDE1MS42IDEwNi41IDE3MC42IDEzMy45IDE3MC42TDE2MC4yIDE3MC42IDE2MS42IDE2MC40QzE0Ni42IDE1OC4zIDEzNS40IDE0Mi40IDEzNy43IDEyNi4yIDEzOS45IDExMC44IDE1NCA5OS4xIDE3Mi40IDk5LjFaIiBmaWxsPSIjMDA5QjkxIj48L3BhdGg+PHBhdGggZD0iTTUyMC40IDEwOS4yIDQ5Mi44IDEwOS4yIDQ4NC4yIDE3MC42IDUwMC4xIDE3MC42IDUwMi45IDE1MC4zIDUwOC41IDE1MC4zIDUxOC41IDE3MC42IDUzNi4zIDE3MC42IDUyNSAxNDguNkM1MzIuOSAxNDUuOCA1MzguNSAxMzkuNCA1MzkuOCAxMzAuMSA1NDEuNyAxMTYuNyA1MzMuNiAxMDkuMiA1MjAuNCAxMDkuMlpNNTI0LjEgMTMwLjFDNTIzLjQgMTM0LjYgNTIwLjQgMTM3LjUgNTE0LjcgMTM3LjVMNTA0LjcgMTM3LjUgNTA2LjggMTIyLjcgNTE2LjggMTIyLjdDNTIyLjUgMTIyLjcgNTI0LjcgMTI1LjYgNTI0LjEgMTMwLjFaIiBmaWxsPSIjMDA5QjkxIj48L3BhdGg+PHBhdGggZD0iTTQwMy41IDEwOS4yIDM4Ny40IDEwOS4yIDM3OC44IDE3MC42IDQyMCAxNzAuNiA0MjEuOSAxNTYuNyAzOTYuOCAxNTYuN1oiIGZpbGw9IiMwMDlCOTEiPjwvcGF0aD48cGF0aCBkPSJNNDI3LjMgMTcwLjYgNDcxLjIgMTcwLjYgNDczLjEgMTU2LjcgNDQ1IDE1Ni43IDQ0Ni41IDE0Ni4xIDQ3Mi4yIDE0Ni4xIDQ3NC4xIDEzMi42IDQ0OC40IDEzMi42IDQ0OS44IDEyMyA0NzcuOSAxMjMgNDc5LjggMTA5LjIgNDM1LjkgMTA5LjJaIiBmaWxsPSIjMDA5QjkxIj48L3BhdGg+PHBhdGggZD0iTTIyMS4xIDEwOS4yIDE5NC44IDEwOS4yIDE4Ni4yIDE3MC42IDIxNC40IDE3MC42QzIyNy4yIDE3MC42IDIzNS42IDE2NC41IDIzNy4yIDE1My40IDIzOC4yIDE0Ni41IDIzNC44IDE0MC44IDIyOS4yIDEzOC45IDIzNCAxMzcuMyAyMzguMyAxMzIuNSAyMzkuMyAxMjUuOSAyNDAuOCAxMTQuOSAyMzMuOSAxMDkuMiAyMjEuMSAxMDkuMlpNMjIyIDE1MS41QzIyMS41IDE1NSAyMTguNiAxNTcuNCAyMTQuMSAxNTcuNEwyMDMuMyAxNTcuNCAyMDUgMTQ1LjUgMjE1LjggMTQ1LjVDMjIwLjMgMTQ1LjUgMjIyLjUgMTQ3LjggMjIyIDE1MS41Wk0yMjMuOSAxMjcuOUMyMjMuNCAxMzEuNyAyMjAuNiAxMzMuNSAyMTUuOSAxMzMuNUwyMDYuNyAxMzMuNSAyMDguMyAxMjIuNCAyMTcuNSAxMjIuNEMyMjIuMiAxMjIuNCAyMjQuNCAxMjQuMSAyMjMuOSAxMjcuOVoiIGZpbGw9IiMwMDlCOTEiPjwvcGF0aD48cGF0aCBkPSJNMzU1IDEzMi41IDMzMy43IDEzMi41IDMzNyAxMDkuMiAzMjAuOSAxMDkuMiAzMTIuMyAxNzAuNiAzMjguNCAxNzAuNiAzMzEuOCAxNDYuMyAzNTMuMSAxNDYuMyAzNDkuNyAxNzAuNiAzNjUuOCAxNzAuNiAzNzQuNCAxMDkuMiAzNTguMyAxMDkuMloiIGZpbGw9IiMwMDlCOTEiPjwvcGF0aD48cGF0aCBkPSJNMjg3IDE0NC4xQzI4NS44IDE1Mi44IDI4MS4xIDE1Ny4zIDI3NC41IDE1Ny4zIDI2Ny44IDE1Ny4zIDI2NC4zIDE1Mi44IDI2NS41IDE0NC4xTDI3MC40IDEwOS4yIDI1NC40IDEwOS4yIDI0OS4zIDE0NS41QzI0Ni45IDE2Mi40IDI1Ni4yIDE3MS42IDI3Mi40IDE3MS42IDI4OC42IDE3MS42IDMwMC40IDE2Mi40IDMwMi44IDE0NS42TDMwNy45IDEwOS4yIDI5MS45IDEwOS4yIDI4NyAxNDQuMVoiIGZpbGw9IiMwMDlCOTEiPjwvcGF0aD48L2c+PC9zdmc+" alt="Bühler"><img class="bu-logo w" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjgwIDgwIDQ2OCA5NiI+PGc+PHBhdGggZD0iTTI4My4xIDEyOS41IDI4NS45IDEwOS4yIDI3Ni40IDEwOS4yIDI3My42IDEyOS41WiIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPjxwYXRoIGQ9Ik0xNzIuNCA5OS4xIDUzOS44IDk5IDU0MS42IDg1LjggMTMzLjkgODUuOEMxMDYuNSA4NS44IDg1LjggMTA0LjggODUuOCAxMjguMiA4NS44IDE1MS42IDEwNi41IDE3MC42IDEzMy45IDE3MC42TDE2MC4yIDE3MC42IDE2MS42IDE2MC40QzE0Ni42IDE1OC4zIDEzNS40IDE0Mi40IDEzNy43IDEyNi4yIDEzOS45IDExMC44IDE1NCA5OS4xIDE3Mi40IDk5LjFaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+PHBhdGggZD0iTTUyMC40IDEwOS4yIDQ5Mi44IDEwOS4yIDQ4NC4yIDE3MC42IDUwMC4xIDE3MC42IDUwMi45IDE1MC4zIDUwOC41IDE1MC4zIDUxOC41IDE3MC42IDUzNi4zIDE3MC42IDUyNSAxNDguNkM1MzIuOSAxNDUuOCA1MzguNSAxMzkuNCA1MzkuOCAxMzAuMSA1NDEuNyAxMTYuNyA1MzMuNiAxMDkuMiA1MjAuNCAxMDkuMlpNNTI0LjEgMTMwLjFDNTIzLjQgMTM0LjYgNTIwLjQgMTM3LjUgNTE0LjcgMTM3LjVMNTA0LjcgMTM3LjUgNTA2LjggMTIyLjcgNTE2LjggMTIyLjdDNTIyLjUgMTIyLjcgNTI0LjcgMTI1LjYgNTI0LjEgMTMwLjFaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+PHBhdGggZD0iTTQwMy41IDEwOS4yIDM4Ny40IDEwOS4yIDM3OC44IDE3MC42IDQyMCAxNzAuNiA0MjEuOSAxNTYuNyAzOTYuOCAxNTYuN1oiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD48cGF0aCBkPSJNNDI3LjMgMTcwLjYgNDcxLjIgMTcwLjYgNDczLjEgMTU2LjcgNDQ1IDE1Ni43IDQ0Ni41IDE0Ni4xIDQ3Mi4yIDE0Ni4xIDQ3NC4xIDEzMi42IDQ0OC40IDEzMi42IDQ0OS44IDEyMyA0NzcuOSAxMjMgNDc5LjggMTA5LjIgNDM1LjkgMTA5LjJaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+PHBhdGggZD0iTTIyMS4xIDEwOS4yIDE5NC44IDEwOS4yIDE4Ni4yIDE3MC42IDIxNC40IDE3MC42QzIyNy4yIDE3MC42IDIzNS42IDE2NC41IDIzNy4yIDE1My40IDIzOC4yIDE0Ni41IDIzNC44IDE0MC44IDIyOS4yIDEzOC45IDIzNCAxMzcuMyAyMzguMyAxMzIuNSAyMzkuMyAxMjUuOSAyNDAuOCAxMTQuOSAyMzMuOSAxMDkuMiAyMjEuMSAxMDkuMlpNMjIyIDE1MS41QzIyMS41IDE1NSAyMTguNiAxNTcuNCAyMTQuMSAxNTcuNEwyMDMuMyAxNTcuNCAyMDUgMTQ1LjUgMjE1LjggMTQ1LjVDMjIwLjMgMTQ1LjUgMjIyLjUgMTQ3LjggMjIyIDE1MS41Wk0yMjMuOSAxMjcuOUMyMjMuNCAxMzEuNyAyMjAuNiAxMzMuNSAyMTUuOSAxMzMuNUwyMDYuNyAxMzMuNSAyMDguMyAxMjIuNCAyMTcuNSAxMjIuNEMyMjIuMiAxMjIuNCAyMjQuNCAxMjQuMSAyMjMuOSAxMjcuOVoiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD48cGF0aCBkPSJNMzU1IDEzMi41IDMzMy43IDEzMi41IDMzNyAxMDkuMiAzMjAuOSAxMDkuMiAzMTIuMyAxNzAuNiAzMjguNCAxNzAuNiAzMzEuOCAxNDYuMyAzNTMuMSAxNDYuMyAzNDkuNyAxNzAuNiAzNjUuOCAxNzAuNiAzNzQuNCAxMDkuMiAzNTguMyAxMDkuMloiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD48cGF0aCBkPSJNMjg3IDE0NC4xQzI4NS44IDE1Mi44IDI4MS4xIDE1Ny4zIDI3NC41IDE1Ny4zIDI2Ny44IDE1Ny4zIDI2NC4zIDE1Mi44IDI2NS41IDE0NC4xTDI3MC40IDEwOS4yIDI1NC40IDEwOS4yIDI0OS4zIDE0NS41QzI0Ni45IDE2Mi40IDI1Ni4yIDE3MS42IDI3Mi40IDE3MS42IDI4OC42IDE3MS42IDMwMC40IDE2Mi40IDMwMi44IDE0NS42TDMwNy45IDEwOS4yIDI5MS45IDEwOS4yIDI4NyAxNDQuMVoiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD48L2c+PC9zdmc+" alt="Bühler">
   <h1>Futuremem-Landkarte · Automatiker/in EFZ<small>Betrieb · Berufsfachschule · überbetriebliche Kurse — Bildungsverordnung 2026, Bildungsplan und skills.futuremem (Stand 16.07.2026, alle drei Lernorte abgeglichen am 16.12.2026)</small></h1>
   <div class="stats" id="stats"></div>
+  <div class="gs" id="gs"><input type="search" id="gq" placeholder="Suchen: Begriff, Lernziel, Code …  ( / )" autocomplete="off" aria-label="Ganze Landkarte durchsuchen"><div class="gs-pop" id="gspop"></div></div>
   <nav class="tabs" id="tabs">
     <button data-v="title" class="on">Titelseite</button>
     <button data-v="bp">Bildungsplan</button>
@@ -998,6 +1019,76 @@ function renderRF(){
   <div class="rf">${head}<div class="rf-sep">Themen über mehrere üK (${multi.length})</div>${multi.map(row).join('')}<div class="rf-sep">Themen in einem einzelnen üK (${single.length})</div>${single.map(row).join('')}</div>`;
 }
 renderRF();
+// ---- Globale Suche: Treffervorschau über alle Lernorte, Klick springt an die Stelle
+(function(){
+  const gq=document.getElementById('gq'), pop=document.getElementById('gspop');
+  const OC={BE:'var(--be)',BFS:'var(--bfs)',UEK:'var(--uek)'}, ON={BE:'Betrieb',BFS:'Berufsfachschule',UEK:'üK'};
+  const GN={HK:'Handlungskompetenzen',LF:'Lernfelder',LK:'Leistungskriterien',LZ:'Lernziele',WI:'Wissen'};
+  const IDX=[];
+  D.hk.forEach(h=>IDX.push({t:'HK',hk:h.id,code:'7777 '+h.id,text:h.title,where:(h.typ==='P'?'Pflicht':'Wahlpflicht')+' · Bildungsplan'}));
+  LF.forEach(x=>{
+    const sid=x.id.replace('LFB_','');
+    const loc=(x.ort==='UEK'&&x.kurs?'üK '+x.kurs+' · ':ON[x.ort]+' · ')+'Semester '+x.sem;
+    IDX.push({t:'LF',ort:x.ort,uid:x.uid,code:sid,text:x.id==='LFB_7777_TP'?'Teilprüfung Beruf':x.title,where:loc});
+    x.lk.forEach((l,li)=>{
+      IDX.push({t:'LK',ort:x.ort,uid:x.uid,li,code:l.lk,text:l.desc||'',where:loc+' · '+sid});
+      if(l.wissen) IDX.push({t:'WI',ort:x.ort,uid:x.uid,li,code:l.lk,text:l.wissen,where:loc+' · '+sid});
+      const seen=new Set();
+      l.lz.forEach(z=>{if(seen.has(z.id))return;seen.add(z.id);IDX.push({t:'LZ',ort:x.ort,uid:x.uid,li,zt:z.text,code:z.id+(z.k?' · '+z.k:''),text:z.text,where:loc+' · '+sid+' › '+l.lk})});
+    });
+  });
+  IDX.forEach(it=>{it.hay=(it.code+' '+it.text).toLowerCase()});
+  const MAX=12; let hits=[], act=-1, toks=[];
+  const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  function snip(text){
+    const low=text.toLowerCase(); let p=-1; toks.forEach(t=>{const i=low.indexOf(t);if(i>=0&&(p<0||i<p))p=i});
+    let a=0,b=text.length; if(text.length>170){a=Math.max(0,(p<0?0:p)-60);b=Math.min(text.length,a+170)}
+    const cut=(a>0?'… ':'')+text.slice(a,b)+(b<text.length?' …':'');
+    return esc(cut).replace(new RegExp('('+toks.map(t=>rx(esc(t))).join('|')+')','gi'),'<mark>$1</mark>');
+  }
+  function run(){
+    const term=gq.value.trim().toLowerCase(); toks=term.split(/\s+/).filter(Boolean);
+    if(term.length<2){pop.classList.remove('on');pop.innerHTML='';hits=[];return}
+    const all=IDX.filter(it=>toks.every(t=>it.hay.includes(t)));
+    const by={}; all.forEach(it=>(by[it.t]=by[it.t]||[]).push(it));
+    const orts={}; all.forEach(it=>{if(it.ort)orts[it.ort]=(orts[it.ort]||0)+1});
+    hits=[]; act=-1;
+    if(!all.length){pop.innerHTML='<div class="gs-none">Keine Treffer für «'+esc(gq.value.trim())+'». Tipp: kürzerer Begriff oder Code wie LZ_11607.</div>';pop.classList.add('on');return}
+    let h='<div class="gs-sum"><b>'+fmt(all.length)+' Treffer</b> · '+Object.keys(GN).filter(t=>by[t]).map(t=>by[t].length+' '+GN[t]).join(' · ')+(Object.keys(orts).length?'<br>'+['UEK','BFS','BE'].filter(o=>orts[o]).map(o=>ON[o]+': '+orts[o]).join(' · '):'')+'</div>';
+    Object.keys(GN).forEach(t=>{
+      const g=by[t]; if(!g) return;
+      h+='<div class="gs-grp">'+GN[t]+' ('+g.length+')</div>';
+      g.slice(0,MAX).forEach(it=>{const n=hits.push(it)-1;h+='<a class="gs-it" data-gs="'+n+'" style="--c:'+(it.ort?OC[it.ort]:'var(--accent)')+'"><div class="w"><code>'+snip(it.code)+'</code> · '+esc(it.where)+'</div><div class="x">'+snip(it.text)+'</div></a>'});
+      if(g.length>MAX) h+='<div class="gs-more">… und '+(g.length-MAX)+' weitere '+GN[t]+'. Begriff verfeinern, um sie zu sehen.</div>';
+    });
+    pop.innerHTML=h; pop.classList.add('on'); pop.scrollTop=0;
+  }
+  function go(it){
+    pop.classList.remove('on'); gq.blur();
+    if(it.t==='HK'){showView('bp');const el=[...document.querySelectorAll('#v-bp .bp-hk')].find(x=>x.dataset.hkp===it.hk);if(el)el.scrollIntoView({block:'center'});openHK(it.hk);return}
+    q.value=toks.slice().sort((a,b)=>b.length-a.length)[0]||''; fhk.value=''; fk.value=''; oBE.checked=oBFS.checked=oUEK.checked=true;
+    showView('map'); apply(); open(it.uid);
+    setTimeout(()=>{
+      if(it.li==null) return;
+      const d=side.querySelectorAll('details.lk')[it.li]; if(!d) return; d.open=true;
+      let el=d; if(it.zt){el=[...d.querySelectorAll('li')].find(li=>li.textContent.includes(it.zt))||d}
+      el.classList.add('gs-flash'); el.scrollIntoView({block:'center'});
+    },80);
+  }
+  function mark(){pop.querySelectorAll('.gs-it').forEach((e,i)=>{e.classList.toggle('act',i===act);if(i===act)e.scrollIntoView({block:'nearest'})})}
+  gq.addEventListener('input',run);
+  gq.addEventListener('focus',()=>{if(gq.value.trim().length>=2)run()});
+  gq.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();if(hits.length){act=Math.min(hits.length-1,act+1);mark()}}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(hits.length){act=Math.max(0,act-1);mark()}}
+    else if(e.key==='Enter'){if(hits.length)go(hits[act<0?0:act])}
+    else if(e.key==='Escape'){e.stopPropagation();pop.classList.remove('on');gq.blur()}
+  });
+  pop.addEventListener('mousedown',e=>e.preventDefault());
+  pop.addEventListener('click',e=>{const a=e.target.closest('[data-gs]');if(a){e.stopPropagation();go(hits[+a.dataset.gs])}});
+  document.addEventListener('click',e=>{if(!e.target.closest('#gs'))pop.classList.remove('on')});
+  document.addEventListener('keydown',e=>{if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();gq.focus();gq.select()}});
+})();
 // preset example status
 apply();
 </script>
